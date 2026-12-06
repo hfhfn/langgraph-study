@@ -1,7 +1,7 @@
 from langgraph.graph import StateGraph, END
 from langchain_core.runnables import RunnableConfig, RunnableLambda
 # from langgraph.types import RunnableConfig
-# from langgraph.constants import END
+# from langgraph.graph import END
 
 # 方式1：直接传字典 ✅
 config1 = {

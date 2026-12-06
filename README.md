@@ -2,6 +2,13 @@
 
 通过构建一个智能问答助手，循序渐进地学习 LangGraph 核心概念。
 
+## 环境要求
+
+- Python 3.10+
+- LangGraph 1.x、LangChain 1.x（`requirements.txt` 已限定 1.x）
+
+> 如果本地此前装的是 0.x 版本，先执行 `pip install -U -r requirements.txt` 升级。
+
 ## 项目结构
 
 ```
@@ -78,7 +85,17 @@ python chapters/01_hello_langgraph/code.py
 
 ## 依赖说明
 
-- `langgraph`: 图工作流框架
-- `langchain`: LLM应用框架
-- `langchain-openai`: OpenAI兼容接口
+- `langgraph` (1.x): 图工作流框架
+- `langchain` (1.x): LLM应用框架
+- `langchain-openai` (1.x): OpenAI兼容接口
+- `langgraph-checkpoint`: 检查点与记忆（独立版本号，当前 4.x；09-test 使用 `InMemorySaver`）
 - `python-dotenv`: 环境变量管理
+
+## LangChain / LangGraph 1.x 说明
+
+本项目按 1.x API 编写：
+
+- `ToolNode` 仍从 `langgraph.prebuilt` 导入
+- 检查点使用 `langgraph.checkpoint.memory.InMemorySaver`（`MemorySaver` 是它的旧别名）
+- `START` / `END` 统一从 `langgraph.graph` 导入
+- 如需使用预置 ReAct 智能体，1.x 使用 `langchain.agents.create_agent`；本项目为教学目的，仍手写 StateGraph

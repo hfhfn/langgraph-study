@@ -129,7 +129,7 @@ LangGraph 人工介入（Human-in-the-loop）方式汇总
 """
 from langgraph.graph import StateGraph, START, END
 from langgraph.types import interrupt, Command
-from langgraph.checkpoint.memory import MemorySaver
+from langgraph.checkpoint.memory import InMemorySaver
 from typing import TypedDict
 from 把graph画成mermaid图 import output_pic_graph
 
@@ -182,7 +182,7 @@ builder.add_edge(prepare_node.__name__, "human_approval_node")
 builder.add_edge("execute_node", END)
 builder.add_edge("reject_node", END)
 
-checkpointer = MemorySaver()
+checkpointer = InMemorySaver()
 graph = builder.compile(checkpointer=checkpointer)
 
 

@@ -5,7 +5,7 @@
 ## 项目概述
 
 - **语言**: Python 3.10+
-- **框架**: LangGraph + LangChain
+- **框架**: LangGraph 1.x + LangChain 1.x
 - **LLM**: 智谱 AI (OpenAI 兼容接口)
 
 ## 代码规范
@@ -32,7 +32,7 @@ ruff format .
 
 ## 项目结构
 
-- `chapters/` - 8 个渐进式学习章节（01-08）
+- `chapters/` - 8 个渐进式学习章节（01-08）+ `09-test/` 实验练习
 - `utils/` - 公共工具模块（LLM 配置等）
 - `docs/` - 补充文档（patterns.md, concepts.md）
 - `config.py` - 全局配置
@@ -53,5 +53,6 @@ ruff format .
 ## 注意事项
 
 - 环境变量在 `.env` 文件中配置（参考 `.env.example`）
+- 依赖版本限定为 LangGraph 1.x / LangChain 1.x，代码按 1.x API 编写
 - 每个章节包含 README.md、code.py、exercises.md
 - 建议按顺序学习，章节之间有依赖关系

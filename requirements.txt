@@ -1,7 +1,10 @@
-langgraph>=0.2.0
-langchain>=0.3.0
-langchain-openai>=0.2.0
-langchain-core>=0.3.0
-python-dotenv>=1.0.0
-pydantic>=2.0.0
-typing_extensions>=4.0.0
+# LangChain / LangGraph 1.x（需要 Python 3.10+）
+langgraph>=1.0,<2.0
+langchain>=1.0,<2.0
+langchain-core>=1.0,<2.0
+langchain-openai>=1.0,<2.0
+# 09-test 中的 InMemorySaver（MemorySaver）来自该包
+langgraph-checkpoint>=2.1,<5.0
+python-dotenv>=1.0
+pydantic>=2.7,<3.0
+typing_extensions>=4.0
