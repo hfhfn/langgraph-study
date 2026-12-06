@@ -9,6 +9,16 @@
 
 > 如果本地此前装的是 0.x 版本，先执行 `pip install -U -r requirements.txt` 升级。
 
+## 模型配置
+
+`config.py` 默认配置：
+
+- 主模型：`glm-4.7-flash`（可用 `ZHIPU_MODEL` 覆盖）
+- 备用模型：`glm-4.6`（可用 `ZHIPU_FALLBACK_MODEL` 覆盖）—— 主模型 429 限流、请求超时或服务端 5xx 时自动切换
+- 工具调用场景下，主/备模型会绑定同一组工具
+
+备用模型通过 LangChain 的 `Runnable.with_fallbacks()` 实现，无需在各节点里手写重试逻辑。
+
 ## 项目结构
 
 ```

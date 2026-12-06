@@ -9,7 +9,7 @@ from langgraph.graph import StateGraph, START, END
 from langgraph.prebuilt import ToolNode
 from langchain_core.messages import BaseMessage, HumanMessage, AIMessage, ToolMessage
 
-from utils import get_llm
+from utils import get_llm_with_tools
 from tools import get_all_tools, print_tool_info
 
 
@@ -21,9 +21,7 @@ def agent_node(state: AgentState) -> dict:
     """
     智能体节点：决定是否需要调用工具
     """
-    llm = get_llm()
-    tools = get_all_tools()
-    llm_with_tools = llm.bind_tools(tools)
+    llm_with_tools = get_llm_with_tools(get_all_tools())
 
     response = llm_with_tools.invoke(state["messages"])
 

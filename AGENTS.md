@@ -6,7 +6,7 @@
 
 - **语言**: Python 3.10+
 - **框架**: LangGraph 1.x + LangChain 1.x
-- **LLM**: 智谱 AI (OpenAI 兼容接口)
+- **LLM**: 智谱 AI (OpenAI 兼容接口)，主模型 `glm-4.7-flash`，备用模型 `glm-4.6`（限流/超时/5xx 自动切换，均可用环境变量覆盖）
 
 ## 代码规范
 

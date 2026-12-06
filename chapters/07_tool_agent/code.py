@@ -9,7 +9,7 @@ from langgraph.graph import StateGraph, START, END
 from langgraph.prebuilt import ToolNode
 from langchain_core.messages import BaseMessage, HumanMessage, AIMessage, SystemMessage
 
-from utils import get_llm
+from utils import get_llm, get_llm_with_tools
 
 sys.path.insert(0, "chapters/06_tools")
 from tools import get_all_tools
@@ -42,8 +42,6 @@ def agent_node(state: AgentState) -> dict:
     """
     智能体节点：分析问题并决定行动
     """
-    llm = get_llm()
-
     messages = state["messages"]
 
     if not any(isinstance(m, SystemMessage) for m in messages):
@@ -51,10 +49,9 @@ def agent_node(state: AgentState) -> dict:
 
     if state["tool_call_count"] >= 5:
         # 达到工具调用上限：不再绑定工具，强制模型给出最终回答
-        response = llm.invoke(messages)
+        response = get_llm().invoke(messages)
     else:
-        llm_with_tools = llm.bind_tools(get_all_tools())
-        response = llm_with_tools.invoke(messages)
+        response = get_llm_with_tools(get_all_tools()).invoke(messages)
 
     return {"messages": [response]}
 
